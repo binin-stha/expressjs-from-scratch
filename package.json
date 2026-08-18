@@ -2,9 +2,10 @@
   "name": "nodejs-server-from-scratch",
   "version": "1.0.0",
   "description": "This repo will contain the codes that i will write to create a server using nodejs from scratch and without using any framework like express.",
-  "main": "index.js",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server",
+    "dev": "nodemon server"
   },
   "repository": {
     "type": "git",
