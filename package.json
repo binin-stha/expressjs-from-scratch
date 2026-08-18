@@ -1,0 +1,28 @@
+{
+  "name": "nodejs-server-from-scratch",
+  "version": "1.0.0",
+  "description": "This repo will contain the codes that i will write to create a server using nodejs from scratch and without using any framework like express.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/binin-stha/nodejs-server-from-scratch.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/binin-stha/nodejs-server-from-scratch/issues"
+  },
+  "homepage": "https://github.com/binin-stha/nodejs-server-from-scratch#readme",
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "dependencies": {
+    "date-fns": "^4.4.0",
+    "uuid": "^14.0.1"
+  }
+}
