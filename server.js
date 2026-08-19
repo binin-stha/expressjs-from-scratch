@@ -3,6 +3,20 @@ const fs = require("fs");
 const fsPromises = require("fs").promises;
 const path = require("path");
 
+const logEvents = require("./logEvents");
+const eventEmitter = require("events");
+
+class Emitter extends eventEmitter {}
+
+const myEmitter = new Emitter();
+
+myEmitter.on("log", (msg, fileName) => {
+  logEvents(msg, fileName);
+});
+myEmitter.on("err", (msg, fileName) => {
+  logEvents(msg, fileName);
+});
+
 const PORT = process.env.port || 3500;
 
 const serveFile = async (filePath, contentType, response) => {
@@ -13,18 +27,22 @@ const serveFile = async (filePath, contentType, response) => {
     );
     const data =
       contentType === "application/json" ? JSON.parse(rawData) : rawData;
-    response.writeHead(200, { "Content-Type": contentType });
+    response.writeHead(filePath.includes("404.html") ? 404 : 200, {
+      "Content-Type": contentType,
+    });
     response.end(
       contentType === "application/json" ? JSON.stringify(data) : data,
     );
   } catch (err) {
     console.error(err);
+    myEmitter.emit("err", `${err.name}: ${err.message}`, "ErrorLogs.txt");
   }
 };
 
 const server = http.createServer((req, res) => {
   //   console.log(res.end(path.join(__filename, "views", "index.html")));  -> this returned the file path and not load the contents from the file, not as intended
   console.log(req.url, req.method);
+  myEmitter.emit("log", `${req.url}\t${req.method}`, "RequstLogs.txt");
 
   const extension = path.extname(req.url);
 
@@ -91,6 +109,7 @@ server.listen(PORT, () => {
   console.log(`server has started on port: ${PORT}`);
 });
 
+// the below code can be used too but its very static and have to check for every possible url request, so a big hassle. Not efficient but does works.
 /*
 
   if (req.url === "/" || req.url === "/index.html") {
