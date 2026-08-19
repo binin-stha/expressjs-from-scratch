@@ -1,0 +1,187 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
+  color: #263238;
+  background: #f1f5f9;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 25px;
+}
+
+/* Main heading */
+
+h1 {
+  text-align: center;
+  font-size: 3rem;
+  color: #1565c0;
+  margin-bottom: 30px;
+}
+
+/* Main content sections */
+
+body > p,
+body > ol,
+body > ul {
+  background: white;
+  padding: 25px 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
+}
+
+/* About paragraph */
+
+body > p {
+  font-size: 1.05rem;
+  color: #455a64;
+}
+
+/* Section heading */
+
+h2 {
+  color: #1565c0;
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+/* Horizontal lines */
+
+hr {
+  border: none;
+  height: 2px;
+  background: #dce3ea;
+  margin: 35px 0;
+}
+
+/* Future goals */
+
+ol {
+  list-style-position: inside;
+  margin-top: 20px;
+}
+
+ol li {
+  background: #e3f2fd;
+  margin: 10px 0;
+  padding: 12px 15px;
+  border-radius: 8px;
+  color: #1565c0;
+  font-weight: 600;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+ol li:hover {
+  background: #bbdefb;
+  transform: translateX(5px);
+}
+
+/* Links list */
+
+ul {
+  list-style: none;
+}
+
+ul li {
+  padding: 12px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+ul li:last-child {
+  border-bottom: none;
+}
+
+/* Links */
+
+a {
+  color: #1565c0;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #0d47a1;
+  text-decoration: underline;
+}
+
+/* Footer */
+
+body > a {
+  display: inline-block;
+  margin-top: 15px;
+}
+
+/* Copyright line */
+
+body {
+  text-align: left;
+}
+
+/* Make the footer-like copyright line cleaner */
+
+body > p:last-child {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  text-align: center;
+  margin-top: 25px;
+}
+
+body > p:last-child a {
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  margin-top: 40px;
+  padding: 25px;
+  background: #263238;
+  color: white;
+  border-radius: 12px;
+}
+
+footer a {
+  color: #90caf9;
+}
+
+footer p {
+  margin: 5px 0;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 600px) {
+  body {
+    padding: 25px 15px;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  body > p,
+  body > ol,
+  body > ul {
+    padding: 20px;
+  }
+
+  body > p {
+    font-size: 1rem;
+  }
+}

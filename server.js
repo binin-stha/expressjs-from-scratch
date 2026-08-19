@@ -5,11 +5,93 @@ const path = require("path");
 
 const PORT = process.env.port || 3500;
 
+const serveFile = async (filePath, contentType, response) => {
+  try {
+    const rawData = await fsPromises.readFile(
+      filePath,
+      !contentType.includes("image") ? "utf-8" : "",
+    );
+    const data =
+      contentType === "application/json" ? JSON.parse(rawData) : rawData;
+    response.writeHead(200, { "Content-Type": contentType });
+    response.end(
+      contentType === "application/json" ? JSON.stringify(data) : data,
+    );
+  } catch (err) {
+    console.error(err);
+  }
+};
+
 const server = http.createServer((req, res) => {
   //   console.log(res.end(path.join(__filename, "views", "index.html")));  -> this returned the file path and not load the contents from the file, not as intended
   console.log(req.url, req.method);
 
-  let filePath;
+  const extension = path.extname(req.url);
+
+  let contentType;
+
+  switch (extension) {
+    case ".css":
+      contentType = "text/css";
+      break;
+    case ".js":
+      contentType = "text/javascript";
+      break;
+    case ".json":
+      contentType = "application/json";
+      break;
+    case ".jpg" || ".jpeg":
+      contentType = "image/jpeg";
+      break;
+    case ".png":
+      contentType = "image/png";
+      break;
+    case ".txt":
+      contentType = "text/plain";
+      break;
+    default:
+      contentType = "text/html";
+  }
+
+  let filePath =
+    contentType === "text/html" && req.url === "/"
+      ? path.join(__dirname, "views", "index.html")
+      : contentType === "text/html" && req.url.slice(-1) === "/"
+        ? path.join(__dirname, "views", req.url, "index.html")
+        : contentType === "text/html"
+          ? path.join(__dirname, "views", req.url)
+          : path.join(__dirname, req.url);
+
+  // makes the .html extension not required in the browser
+  if (!extension && req.url.slice(-1) !== "/") filePath += ".html";
+
+  if (fs.existsSync(filePath)) {
+    // serve the file
+    serveFile(filePath, contentType, res);
+  } else {
+    // 404
+    // 301 redirect
+
+    switch (path.parse(filePath).base) {
+      case "old.html":
+        res.writeHead(301, { Location: "/new-page.html" });
+        res.end();
+        break;
+      case "www-page.html":
+        res.writeHead(301, { Location: "/" });
+        res.end;
+        break;
+      default:
+        serveFile(path.join(__dirname, "views", "404.html"), "text/html", res);
+    }
+  }
+});
+
+server.listen(PORT, () => {
+  console.log(`server has started on port: ${PORT}`);
+});
+
+/*
 
   if (req.url === "/" || req.url === "/index.html") {
     res.statusCode = 200;
@@ -37,30 +119,14 @@ const server = http.createServer((req, res) => {
       if (err) res.end(err.message);
       res.end(data);
     });
-  }
-});
-
-server.listen(PORT, () => {
-  console.log(`server has started on port: ${PORT}`);
-});
-
-/*
-  if (req.url === "/" || req.url === "/index.html") {
+  } else if (req.url === "/about.html") {
     res.statusCode = 200;
     res.setHeader("Content-Type", "text/html");
-    filePath = path.join(__dirname, "views", "index.html");
+    filePath = path.join(__dirname, "views", "about.html");
     fs.readFile(filePath, "utf-8", (err, data) => {
-      res.end(data);
-    });
-  } else if (req.url === "img/pokhara.jpeg" || req.url === "img/phewa.jpg") {
-    res.statusCode = 200;
-    let contentType =
-      req.url === "img/pokhara.jpeg" ? "image/jpeg" : "image/jpg";
-    res.setHeader("Content-Type", contentType);
-    filePath = path.join(__dirname, req.url);
-    fs.readFile(filePath, "", (err, data) => {
-      console.log("image detected");
+      if (err) res.end(err.message);
       res.end(data);
     });
   }
-  */
+
+*/
