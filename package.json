@@ -1,7 +1,7 @@
 {
   "name": "nodejs-server-from-scratch",
   "version": "1.0.0",
-  "description": "This repo will contain the codes that i will write to create a server using nodejs from scratch and without using any framework like express.",
+  "description": "Continuing from Node.js server fundamentals to building web servers and backend applications with Express.js.",
   "main": "server.js",
   "scripts": {
     "start": "node server",
@@ -24,6 +24,7 @@
   },
   "dependencies": {
     "date-fns": "^4.4.0",
+    "express": "^5.2.1",
     "uuid": "^14.0.1"
   }
 }
