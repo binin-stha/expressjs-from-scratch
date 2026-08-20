@@ -39,27 +39,16 @@ app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 
 // serve static files
-app.use(express.static(path.join(__dirname, "/public")));
+app.use("/", express.static(path.join(__dirname, "/public")));
+app.use("/subdir", express.static(path.join(__dirname, "/public")));
 
 // 2) custom middleware
 // 3) middleware from third parties
 
-// app.get("^/$|/index(.html)?", (req, res) => {
-//   //   res.sendFile("./views/index.html", { root: __dirname });
-//   res.sendFile(path.join(__dirname, "views", "index.html"));
-// });
-
-app.get(["/", "/index", "/index.html"], (req, res) => {
-  res.sendFile(path.join(__dirname, "views", "index.html"));
-});
-
-app.get(["/new-page", "/new-page.html"], (req, res) => {
-  res.sendFile(path.join(__dirname, "views", "new-page.html"));
-});
-
-app.get(["/old-page", "/old-page.html"], (req, res) => {
-  res.redirect(301, "/new-page"); // express send 302 status code by default but i want 301
-});
+// routes
+app.use("/", require("./routes/root"));
+app.use("/subdir", require("./routes/subdir"));
+app.use("/employees", require("./routes/api/employees"));
 
 app.get(
   ["/hello", "/hello.html"],
@@ -71,24 +60,6 @@ app.get(
     res.send("hello world");
   },
 );
-
-// smaple chaining route handlers
-const one = (req, res, next) => {
-  console.log("one");
-  next();
-};
-
-const two = (req, res, next) => {
-  console.log("two");
-  next();
-};
-
-const three = (req, res) => {
-  console.log("three");
-  res.send("Finished");
-};
-
-app.get(["/chain", "/chain.html"], [one, two, three]);
 
 app.get("/*splat", (req, res) => {
   res.status(404);
