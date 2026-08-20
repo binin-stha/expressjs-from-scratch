@@ -4,6 +4,7 @@ const path = require("path");
 const cors = require("cors");
 const { logger } = require("./middleware/logEvents");
 const errorHandler = require("./middleware/errorHandler");
+const { corsOptions } = require("./config/corsOptions");
 
 const PORT = process.env.port || 3500;
 
@@ -11,23 +12,8 @@ const PORT = process.env.port || 3500;
 
 app.use(logger);
 
-// CORS - Cross Origin Resource Sharing
-const whitelist = [
-  "https://www.yoursite.com",
-  "http://127.0.0.1:5500",
-  "http://localhost:3500",
-];
-const corsOptions = {
-  origin: (origin, callback) => {
-    if (whitelist.indexOf(origin) !== -1 || !origin) {
-      callback(null, true);
-    } else {
-      callback(new Error("Not allowed by CORS"));
-    }
-  },
-  optionsSuccessStatus: 200,
-};
 app.use(cors(corsOptions));
+
 // --------- MIDDLEWARE (3 types) ---------
 // 1) built-in middleware to handle urlencoded data
 // in other words, form data:
@@ -50,17 +36,6 @@ app.use("/", require("./routes/root"));
 app.use("/subdir", require("./routes/subdir"));
 app.use("/employees", require("./routes/api/employees"));
 
-app.get(
-  ["/hello", "/hello.html"],
-  (req, res, next) => {
-    console.log("Attempt to load hello.html");
-    next();
-  },
-  (req, res) => {
-    res.send("hello world");
-  },
-);
-
 app.get("/*splat", (req, res) => {
   res.status(404);
   if (req.accepts("html")) {
@@ -74,4 +49,4 @@ app.get("/*splat", (req, res) => {
 
 // Error handler for every route
 app.use(errorHandler);
-app.listen(PORT, () => console.log("Server running on port ${PORT}"));
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));

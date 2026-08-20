@@ -1,1 +1,7 @@
 2026/37/20	03:37:54	3e2c4322-547e-4681-b65a-43d9d73aa3a1	Error: Not allowed by CORS
+2026/04/20	09:04:30	ac333984-31e5-41b3-b975-f1f502c99773	TypeError: Cannot read properties of undefined (reading 'firstName')
+2026/06/20	09:06:16	e0882248-f9e0-4aef-aaf8-19bf0f2c89cf	TypeError: Cannot read properties of undefined (reading 'firstName')
+2026/03/20	10:03:16	ff1c3703-5358-47a3-8464-a0a0c391b7b1	TypeError: Cannot read properties of undefined (reading 'firstName')
+2026/04/20	10:04:30	d5b644d6-1b7f-4965-803a-2f217f130d84	TypeError: Cannot read properties of undefined (reading 'firstName')
+2026/05/20	10:05:13	0a85e63a-9f31-4b19-b023-a8a459b2aefb	TypeError: Cannot read properties of undefined (reading 'firstName')
+2026/05/20	10:05:20	9bb9e4b9-a7fe-4293-8445-fe1b203ea289	TypeError: Cannot read properties of undefined (reading 'firstName')
