@@ -9,12 +9,12 @@ const logEvents = async (message, fileName) => {
   const log = `${dateTime}\t${uuid()}\t${message}\n`;
 
   try {
-    if (!fs.existsSync(path.join(__dirname, "logs"))) {
-      fs.mkdir(path.join(__dirname, "logs"), () => {
+    if (!fs.existsSync(path.join(__dirname, "..", "logs"))) {
+      fs.mkdir(path.join(__dirname, "..", "logs"), () => {
         console.log("folder created.");
       });
     }
-    let filePath = path.join(__dirname, "logs", fileName);
+    let filePath = path.join(__dirname, "..", "logs", fileName);
     await fsPromises.appendFile(filePath, log);
     console.log("logged successfully.");
   } catch (err) {
@@ -23,4 +23,11 @@ const logEvents = async (message, fileName) => {
   }
 };
 
-module.exports = logEvents;
+const logger = (req, res, next) => {
+  logEvents(`${req.method}\t${req.headers.origin}\t${req.url}`, "reqLog.txt");
+  console.log(`${req.method} ${req.path}`);
+
+  next();
+};
+
+module.exports = { logEvents, logger };
