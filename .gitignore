@@ -2,3 +2,4 @@ node_modules
 old-server.js
 practiceLog.js
 sampleRouteHandlers.js
+.env

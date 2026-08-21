@@ -7,3 +7,4 @@
 2026/05/20	10:05:20	9bb9e4b9-a7fe-4293-8445-fe1b203ea289	TypeError: Cannot read properties of undefined (reading 'firstName')
 2026/53/21	10:53:33	abb4857a-f910-4309-8e83-35d44f69ce13	SyntaxError: Unexpected token '"', ""{\n  \"id"... is not valid JSON
 2026/15/21	11:15:56	3d7078b7-351d-4af0-a714-9a7307ac2ef1	ReferenceError: userDB is not defined
+2026/51/21	05:51:18	ab21a544-e8ff-4305-ad49-1431ec1f8ff0	Error: ENOENT: no such file or directory, open '/Users/bininshrestha/Desktop/nodejs-server-from-scratch/..model/users.json'
