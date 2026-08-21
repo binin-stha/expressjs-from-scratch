@@ -133,3 +133,8 @@
 2026/02/21	06:02:22	80e0b629-cb2c-40f3-ae3d-4748409a366b	POST	undefined	/employees
 2026/19/21	06:19:08	c1c50ff9-3c0c-4bd1-81c9-4054c241058f	POST	undefined	/auth
 2026/19/21	06:19:59	28f4525e-a62d-4057-8b37-89ba4521bbc8	GET	undefined	/refresh
+2026/30/21	06:30:51	4a510372-8086-4bc5-9083-e525a397aaf2	POST	undefined	/auth
+2026/31/21	06:31:44	f7d6e6e9-9c32-4b6f-9d07-917184f83e15	GET	undefined	/logout
+2026/31/21	06:31:59	9424fba7-d225-48c9-a41c-bd4033adf926	GET	undefined	/refresh
+2026/33/21	06:33:16	1179c355-bb10-49b4-840b-3b0f3d4df2c0	GET	undefined	/refresh
+2026/33/21	06:33:39	2015a27b-91ab-49e5-b5ca-ca3dcd5b7c60	POST	undefined	/auth
