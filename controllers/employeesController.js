@@ -47,7 +47,7 @@ const createNewEmployee = async (req, res) => {
 
 const updateEmployee = async (req, res) => {
   // recieve the id from the body to update the correct employee inside our collection of employees objects
-  const id = req.body.id;
+  const id = parseInt(req.body.id);
   const employee = data.employees.filter((emp) => {
     return emp.id === id;
   });
