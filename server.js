@@ -13,7 +13,7 @@ const PORT = process.env.port || 3500;
 //  custom middleware logger
 
 app.use(logger);
-
+app.use(credentials);
 app.use(cors(corsOptions));
 
 // --------- MIDDLEWARE (3 types) ---------
