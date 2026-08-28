@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express = require("express");
 const app = express();
 const path = require("path");
@@ -7,7 +8,8 @@ const errorHandler = require("./middleware/errorHandler");
 const { corsOptions } = require("./config/corsOptions");
 const verifyJWT = require("./middleware/verifyJWT");
 const cookieParser = require("cookie-parser");
-
+const credentials = require("./middleware/credentials");
+const mongoose = require("mongoose");
 const PORT = process.env.port || 3500;
 
 //  custom middleware logger

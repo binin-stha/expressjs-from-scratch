@@ -7,7 +7,7 @@ const usersDB = {
 const bcrypt = require("bcrypt");
 
 const jwt = require("jsonwebtoken");
-require("dotenv").config();
+
 const fsPromises = require("fs").promises;
 const path = require("path");
 
@@ -24,11 +24,14 @@ const handleLogin = async (req, res) => {
   const match = await bcrypt.compare(pwd, foundUser.password);
   console.log(match);
   if (match) {
-    console.log("here");
+    const roles = Object.values(foundUser.roles);
     // create JWTs
     const accessToken = jwt.sign(
       {
-        username: foundUser.username, // payload
+        UserInfo: {
+          username: foundUser.username, // payload
+          roles: roles,
+        },
       },
       process.env.ACCESS_TOKEN_SECRET,
       { expiresIn: "50s" },
