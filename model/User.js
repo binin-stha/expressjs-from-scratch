@@ -1,9 +1,9 @@
 const mongoose = require("mongoose");
-const Schema = mongoose.Schema();
+const Schema = mongoose.Schema;
 
 const userSchema = new Schema({
   username: {
-    type: string,
+    type: String,
     required: true,
   },
   roles: {
@@ -15,10 +15,10 @@ const userSchema = new Schema({
     Admin: Number,
   },
   password: {
-    type: string,
+    type: String,
     required: true,
   },
-  refreshToekn: string,
+  refreshToken: String,
 });
 
 module.exports = mongoose.model("User", userSchema);

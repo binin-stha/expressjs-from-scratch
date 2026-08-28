@@ -3,11 +3,11 @@ const Schema = mongoose.Schema;
 
 const employeeSchema = new Schema({
   firstname: {
-    type: string,
+    type: String,
     require: true,
   },
   lastname: {
-    type: string,
+    type: String,
     require: true,
   },
 });

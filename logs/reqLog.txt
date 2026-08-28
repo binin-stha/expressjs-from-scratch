@@ -138,3 +138,6 @@
 2026/31/21	06:31:59	9424fba7-d225-48c9-a41c-bd4033adf926	GET	undefined	/refresh
 2026/33/21	06:33:16	1179c355-bb10-49b4-840b-3b0f3d4df2c0	GET	undefined	/refresh
 2026/33/21	06:33:39	2015a27b-91ab-49e5-b5ca-ca3dcd5b7c60	POST	undefined	/auth
+2026/40/28	01:40:34	3f35bd8e-12ad-4c80-95db-500b5293d9dc	POST	undefined	/auth
+2026/42/28	01:42:27	c9465727-fac1-4363-9e32-1b88eafcad97	POST	undefined	/register
+2026/46/28	01:46:59	b36fa9cb-ad0f-47a3-9396-264836b25746	POST	undefined	/register
