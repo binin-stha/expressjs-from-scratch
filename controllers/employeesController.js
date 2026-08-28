@@ -1,96 +1,68 @@
-const fsPromises = require("fs").promises;
-const path = require("path");
+const Employee = require("../model/Employee");
 
-const data = {
-  employees: require("../model/employees.json"),
-  setEmployees: function (newEmployees) {
-    this.employees = newEmployees;
-  },
-};
-
-const updateFile = async (content) => {
-  try {
-    await fsPromises.writeFile(
-      path.join(__dirname, "..", "model", "employees.json"),
-      JSON.stringify(content),
-      console.log("file updated successfully."),
-    );
-  } catch (err) {
-    console.log(err.message);
-  }
-};
-
-const getAllEmployees = (req, res) => {
-  res.json(data.employees);
+const getAllEmployees = async (req, res) => {
+  const employees = await Employee.find();
+  if (!employees)
+    return res.status(204).json({ message: "No Employees found." });
+  res.json(employees);
 };
 
 const createNewEmployee = async (req, res) => {
   // give that employee an id
-  const id = data.employees?.length
-    ? data.employees[data.employees.length - 1].id + 1
-    : 1;
-  // take the value from the request body
-  const firstName = req.body.firstName;
-  const lastName = req.body.lastName;
-  //    const {firstName, lastName} = req.body.param;
-  const newEmployee = { id, firstName, lastName };
-
-  if (!newEmployee.firstName || !newEmployee.lastName) {
+  if (!req?.body?.firstname || !req?.body?.lastname) {
     return res
       .status(400)
-      .json({ "message:": "First and last names are required." });
+      .json({ message: "First and Last names are required" });
   }
-  data.setEmployees([...data.employees, newEmployee]);
-  updateFile(data.employees);
-  res.status(201).json(data.employees[data.employees.length - 1]);
+  try {
+    const result = await Employee.create({
+      firstname: req.body.firstname,
+      lastname: req.body.lastname,
+    });
+    res.status(201).json(result);
+  } catch (err) {
+    console.error(err);
+  }
 };
 
 const updateEmployee = async (req, res) => {
   // recieve the id from the body to update the correct employee inside our collection of employees objects
-  const id = parseInt(req.body.id);
-  const employee = data.employees.filter((emp) => {
-    return emp.id === id;
-  });
-  console.log(employee);
-  if (!employee[0]) {
-    res.send(`Employee with id: ${id} does not exist.`);
-  } else {
-    employee[0].firstName =
-      req.body.firstName !== "" && req.body.firstName !== employee[0].firstName
-        ? req.body.firstName
-        : employee[0].firstName;
-    employee[0].lastName =
-      req.body.lasstName !== "" && req.body.lastName !== employee[0].lastName
-        ? req.body.lastName
-        : employee[0].lastName;
-    console.log(employee);
-    data.employees.splice(id - 1, 1, ...employee); // i will change this logic so that the updated employee would go at the bottom
+  if (!req?.body?.id)
+    return res.status(400).json({ message: "ID parameter is required" });
 
-    updateFile(data.employees);
-    res.status(201).json(employee);
-  }
-};
-
-const deleteEmployee = (req, res) => {
-  const employee = data.employees.find(
-    (emp) => emp.id === parseInt(req.body.id),
-  );
+  const employee = await Employee.findOne({ _id: req.body.id }).exec();
   if (!employee) {
     return res
-      .status(400)
-      .json({ message: `Employee ID ${req.body.id} not found.` });
+      .status(204)
+      .json({ message: `No employee matches ID: ${req.body.id}.` });
   }
-  const filteredArray = data.employees.filter(
-    (emp) => emp.id !== parseInt(req.body.id),
-  );
-  data.setEmployees([...filteredArray]);
-  res.json(data.employees);
+  if (req.body?.firstname) employee.firstname = req.body.firstname;
+  if (req.body?.lastname) employee.lastname = req.body.lastname;
+  const result = await employee.save();
+  res.json(result);
 };
 
-const getEmployee = (req, res) => {
-  const employee = data.employees.find(
-    (emp) => emp.id === parseInt(req.body.id),
-  );
+const deleteEmployee = async (req, res) => {
+  if (!req?.body?.id) {
+    return res.status(400).json({ message: "Employee ID required." });
+  }
+
+  const employee = await employee.findOne({ _id: req.body.id }).exec();
+  if (!employee) {
+    return res
+      .status(204)
+      .json({ message: `No employee matches ID: ${req.body.id}.` });
+  }
+  const result = await employee.deleteOne({ _id: req.body.id });
+  res.json(result);
+};
+
+const getEmployee = async (req, res) => {
+  if (!req.params?.id)
+    return res
+      .status(204)
+      .json({ message: `No employee matches ID: ${req.body.id}.` });
+  const employee = await Employee.findOne({ _id: req.params.id }).exec();
   if (!employee) {
     return res
       .status(400)
